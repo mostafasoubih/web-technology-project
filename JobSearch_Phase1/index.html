@@ -10,12 +10,7 @@
   <header>
     <nav class="navbar container">
       <a href="index.html" class="brand">JobSearch</a>
-      <ul class="nav-links">
-        <li><a href="index.html" class="active">Home</a></li>
-        <li><a href="jobs.html">Browse Jobs</a></li>
-        <li><a href="login.html">Login</a></li>
-        <li><a href="signup.html">Sign Up</a></li>
-      </ul>
+      <ul class="nav-links"></ul>
     </nav>
   </header>
 
@@ -35,9 +30,9 @@
         </div>
       </form>
 
-      <div class="actions">
+      <div id="hero-actions" class="actions">
         <a href="jobs.html" class="btn btn-primary">Browse Open Jobs</a>
-        <a href="signup.html" class="btn btn-outline">Post a Job</a>
+        <a href="signup.html" class="btn btn-outline">Sign Up</a>
       </div>
     </section>
 
@@ -48,63 +43,12 @@
         <a href="jobs.html">See all jobs</a>
       </div>
 
-      <div class="grid-3">
-        <article class="card job-card">
-          <div class="job-header">
-            <div>
-              <span class="job-id">Job #101</span>
-              <h3>Frontend Developer</h3>
-            </div>
-            <span class="badge badge-open">Open</span>
-          </div>
-          <ul class="job-meta">
-            <li>TechNova</li>
-            <li>18,000 EGP/month</li>
-            <li>2 years exp.</li>
-          </ul>
-          <p class="text-muted">Build responsive web pages using HTML and CSS for client websites.</p>
-          <div class="actions">
-            <a href="job-details.html" class="btn btn-primary btn-sm">View Details</a>
-          </div>
-        </article>
+      <div id="featured-jobs-grid" class="grid-3"></div>
 
-        <article class="card job-card">
-          <div class="job-header">
-            <div>
-              <span class="job-id">Job #102</span>
-              <h3>Backend Developer</h3>
-            </div>
-            <span class="badge badge-open">Open</span>
-          </div>
-          <ul class="job-meta">
-            <li>CodeBridge</li>
-            <li>22,000 EGP/month</li>
-            <li>3 years exp.</li>
-          </ul>
-          <p class="text-muted">Develop REST APIs, database queries, and server-side logic for web applications.</p>
-          <div class="actions">
-            <a href="job-details.html" class="btn btn-primary btn-sm">View Details</a>
-          </div>
-        </article>
-
-        <article class="card job-card">
-          <div class="job-header">
-            <div>
-              <span class="job-id">Job #103</span>
-              <h3>QA Engineer</h3>
-            </div>
-            <span class="badge badge-open">Open</span>
-          </div>
-          <ul class="job-meta">
-            <li>TechNova</li>
-            <li>14,000 EGP/month</li>
-            <li>1 year exp.</li>
-          </ul>
-          <p class="text-muted">Write test cases, run manual and automated web tests, and report defects clearly.</p>
-          <div class="actions">
-            <a href="job-details.html" class="btn btn-primary btn-sm">View Details</a>
-          </div>
-        </article>
+      <div id="featured-empty" class="empty-state" hidden>
+        <h3>No open jobs posted yet</h3>
+        <p>Sign up as a Company Administrator to post the first opening, or check back soon.</p>
+        <a href="signup.html" class="btn btn-primary btn-sm">Get Started</a>
       </div>
     </section>
   </main>
@@ -113,7 +57,7 @@
     <div class="container">
       <div>
         <a href="index.html" class="brand">JobSearch</a>
-        <p class="text-muted">IS231 Web Technology - Phase 1 (Project 4)</p>
+        <p class="text-muted">IS231 Web Technology - Phase 2 (Project 4)</p>
       </div>
       <ul>
         <li><a href="index.html">Home</a></li>
@@ -122,6 +66,10 @@
       </ul>
     </div>
   </footer>
+
   <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/index.js"></script>
 </body>
 </html>

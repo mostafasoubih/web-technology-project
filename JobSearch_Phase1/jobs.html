@@ -6,29 +6,24 @@
   <title>Browse Jobs | JobSearch</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="protected-page">
   <header>
     <nav class="navbar container">
       <a href="index.html" class="brand">JobSearch</a>
-      <ul class="nav-links">
-        <li><a href="jobs.html" class="active">Browse Jobs</a></li>
-        <li><a href="my-applications.html">My Applications</a></li>
-        <li><span class="user-tag">Ahmed Ali</span></li>
-        <li><a href="index.html">Logout</a></li>
-      </ul>
+      <ul class="nav-links"></ul>
     </nav>
   </header>
 
   <main class="container">
     <div class="page-header">
       <h1>Browse Jobs</h1>
-      <p class="text-muted">Use the filters below to search available openings by job title or years of experience.</p>
+      <p class="text-muted">Search available open positions by job title and maximum years of experience.</p>
     </div>
 
     <!-- Search Filters -->
     <section class="section">
       <div class="card">
-        <form action="jobs.html" method="get">
+        <form id="search-form">
           <div class="grid-2">
             <div class="form-group">
               <label for="filter-title">Job Title</label>
@@ -36,14 +31,14 @@
             </div>
 
             <div class="form-group">
-              <label for="filter-exp">Years of Experience</label>
-              <input type="number" id="filter-exp" name="experience" min="0" max="30" placeholder="e.g. 2">
+              <label for="filter-exp">Max Years of Experience</label>
+              <input type="number" id="filter-exp" name="experience" min="0" max="40" step="1" placeholder="e.g. 2">
             </div>
           </div>
 
           <div class="actions">
             <button type="submit" class="btn btn-primary">Search Jobs</button>
-            <button type="reset" class="btn btn-outline">Reset</button>
+            <button type="button" id="clear-filters-btn" class="btn btn-outline">Clear Filters</button>
           </div>
         </form>
       </div>
@@ -52,119 +47,19 @@
     <!-- Job Listings -->
     <section class="section">
       <div class="header-row">
-        <h2>Job Listings</h2>
-        <span class="text-muted">Showing 5 jobs (4 open, 1 closed)</span>
+        <h2>Open Job Listings</h2>
+        <span id="results-count" class="text-muted"></span>
       </div>
 
-      <div class="grid-2">
-        <article class="card job-card">
-          <div class="job-header">
-            <div>
-              <span class="job-id">Job #101</span>
-              <h3>Frontend Developer</h3>
-            </div>
-            <span class="badge badge-open">Open</span>
-          </div>
-          <ul class="job-meta">
-            <li>TechNova</li>
-            <li>18,000 EGP/month</li>
-            <li>2 years exp.</li>
-          </ul>
-          <p class="text-muted">Build responsive web pages using HTML and CSS for client websites.</p>
-          <div class="actions">
-            <a href="job-details.html" class="btn btn-primary btn-sm">View Details</a>
-          </div>
-        </article>
-
-        <article class="card job-card">
-          <div class="job-header">
-            <div>
-              <span class="job-id">Job #102</span>
-              <h3>Backend Developer</h3>
-            </div>
-            <span class="badge badge-open">Open</span>
-          </div>
-          <ul class="job-meta">
-            <li>CodeBridge</li>
-            <li>22,000 EGP/month</li>
-            <li>3 years exp.</li>
-          </ul>
-          <p class="text-muted">Develop REST APIs, database queries, and server-side logic for web applications.</p>
-          <div class="actions">
-            <a href="job-details.html" class="btn btn-primary btn-sm">View Details</a>
-          </div>
-        </article>
-
-        <article class="card job-card">
-          <div class="job-header">
-            <div>
-              <span class="job-id">Job #103</span>
-              <h3>QA Engineer</h3>
-            </div>
-            <span class="badge badge-open">Open</span>
-          </div>
-          <ul class="job-meta">
-            <li>TechNova</li>
-            <li>14,000 EGP/month</li>
-            <li>1 year exp.</li>
-          </ul>
-          <p class="text-muted">Write test cases, run manual and automated web tests, and report defects clearly.</p>
-          <div class="actions">
-            <a href="job-details.html" class="btn btn-primary btn-sm">View Details</a>
-          </div>
-        </article>
-
-        <article class="card job-card">
-          <div class="job-header">
-            <div>
-              <span class="job-id">Job #104</span>
-              <h3>Data Analyst</h3>
-            </div>
-            <span class="badge badge-open">Open</span>
-          </div>
-          <ul class="job-meta">
-            <li>PixelHub</li>
-            <li>16,000 EGP/month</li>
-            <li>1 year exp.</li>
-          </ul>
-          <p class="text-muted">Prepare weekly business dashboards, clean datasets, and summarize product metrics.</p>
-          <div class="actions">
-            <a href="job-details.html" class="btn btn-primary btn-sm">View Details</a>
-          </div>
-        </article>
-
-        <article class="card job-card">
-          <div class="job-header">
-            <div>
-              <span class="job-id">Job #105</span>
-              <h3>Mobile App Developer</h3>
-            </div>
-            <span class="badge badge-closed">Closed</span>
-          </div>
-          <ul class="job-meta">
-            <li>TechNova</li>
-            <li>24,000 EGP/month</li>
-            <li>3 years exp.</li>
-          </ul>
-          <p class="text-muted">Maintain cross-platform mobile screens and integrate backend services.</p>
-          <div class="actions">
-            <a href="job-details-closed.html" class="btn btn-outline btn-sm">View Details</a>
-            <button type="button" class="btn btn-sm" disabled>Applications Closed</button>
-          </div>
-        </article>
-      </div>
+      <div id="jobs-grid" class="grid-2"></div>
     </section>
 
     <!-- No Results State -->
-    <section class="section">
-      <div class="header-row">
-        <h2>Empty State Preview</h2>
-        <span class="text-muted">Shown when no jobs match the search.</span>
-      </div>
+    <section class="section" id="empty-section" hidden>
       <div class="empty-state">
         <h3>No jobs match your search</h3>
         <p>Try searching with another job title or adjusting the years of experience filter.</p>
-        <a href="jobs.html" class="btn btn-outline btn-sm">Clear Filters</a>
+        <button type="button" id="empty-clear-btn" class="btn btn-outline btn-sm">Clear Filters</button>
       </div>
     </section>
   </main>
@@ -173,7 +68,7 @@
     <div class="container">
       <div>
         <a href="index.html" class="brand">JobSearch</a>
-        <p class="text-muted">IS231 Web Technology - Phase 1 (Project 4)</p>
+        <p class="text-muted">IS231 Web Technology - Phase 2 (Project 4)</p>
       </div>
       <ul>
         <li><a href="index.html">Home</a></li>
@@ -182,5 +77,11 @@
       </ul>
     </div>
   </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/jobs.js"></script>
 </body>
 </html>

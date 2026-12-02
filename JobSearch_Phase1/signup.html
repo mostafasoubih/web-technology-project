@@ -10,12 +10,7 @@
   <header>
     <nav class="navbar container">
       <a href="index.html" class="brand">JobSearch</a>
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="jobs.html">Browse Jobs</a></li>
-        <li><a href="login.html">Login</a></li>
-        <li><a href="signup.html" class="active">Sign Up</a></li>
-      </ul>
+      <ul class="nav-links"></ul>
     </nav>
   </header>
 
@@ -29,10 +24,12 @@
       <div class="card card-narrow">
         <p class="text-muted">Fields marked <span class="required">*</span> are required.</p>
 
-        <form action="login.html" method="get">
+        <form id="signup-form">
           <div class="form-group">
-            <label for="full-name">Full Name <span class="required">*</span></label>
-            <input type="text" id="full-name" name="fullname" placeholder="Enter your full name" required>
+            <label for="username">Username <span class="required">*</span></label>
+            <input type="text" id="username" name="username" placeholder="e.g. ahmed_ali"
+                   minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+"
+                   title="Letters, digits and underscores only (3-20 characters)" required>
           </div>
 
           <div class="form-group">
@@ -42,27 +39,35 @@
 
           <div class="form-group">
             <label for="signup-password">Password <span class="required">*</span></label>
-            <input type="password" id="signup-password" name="password" placeholder="At least 8 characters" minlength="8" required>
+            <input type="password" id="signup-password" name="password" placeholder="At least 8 characters"
+                   minlength="8" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,}"
+                   title="At least 8 characters including an uppercase letter, a lowercase letter, and a digit" required>
+          </div>
+
+          <div class="form-group">
+            <label for="confirm-password">Confirm Password <span class="required">*</span></label>
+            <input type="password" id="confirm-password" name="confirmPassword" placeholder="Re-enter your password" required>
           </div>
 
           <fieldset class="form-group">
             <legend>Account Type <span class="required">*</span></legend>
             <div class="radio-options">
-              <label for="role-seeker">
-                <input type="radio" id="role-seeker" name="role" value="seeker" required>
-                Job Seeker
+              <label for="role-user">
+                <input type="radio" id="role-user" name="role" value="user" required>
+                Job Seeker (User)
               </label>
               <label for="role-admin">
-                <input type="radio" id="role-admin" name="role" value="admin">
-                Company Admin
+                <input type="radio" id="role-admin" name="role" value="companyAdmin">
+                Company Administrator
               </label>
             </div>
           </fieldset>
 
-          <div class="form-group">
-            <label for="company-name">Company Name</label>
-            <input type="text" id="company-name" name="company" placeholder="e.g. TechNova">
-            <small>Enter your company name if you are signing up as a Company Admin.</small>
+          <div class="form-group" id="company-group" hidden>
+            <label for="company-name">Company Name <span class="required">*</span></label>
+            <input type="text" id="company-name" name="company" placeholder="e.g. TechNova"
+                   minlength="2" maxlength="50">
+            <small>Enter your company name if you are signing up as a Company Administrator.</small>
           </div>
 
           <button type="submit" class="btn btn-primary btn-block">Create Account</button>
@@ -77,7 +82,7 @@
     <div class="container">
       <div>
         <a href="index.html" class="brand">JobSearch</a>
-        <p class="text-muted">IS231 Web Technology - Phase 1 (Project 4)</p>
+        <p class="text-muted">IS231 Web Technology - Phase 2 (Project 4)</p>
       </div>
       <ul>
         <li><a href="index.html">Home</a></li>
@@ -86,5 +91,11 @@
       </ul>
     </div>
   </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/signup.js"></script>
 </body>
 </html>

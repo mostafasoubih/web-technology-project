@@ -6,16 +6,11 @@
   <title>Job Details | JobSearch</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="protected-page">
   <header>
     <nav class="navbar container">
       <a href="index.html" class="brand">JobSearch</a>
-      <ul class="nav-links">
-        <li><a href="jobs.html" class="active">Browse Jobs</a></li>
-        <li><a href="my-applications.html">My Applications</a></li>
-        <li><span class="user-tag">Ahmed Ali</span></li>
-        <li><a href="index.html">Logout</a></li>
-      </ul>
+      <ul class="nav-links"></ul>
     </nav>
   </header>
 
@@ -25,32 +20,36 @@
       <p class="text-muted">Read the full job information below before submitting your application.</p>
     </div>
 
-    <section class="section">
+    <div id="details-error" class="alert-error" hidden></div>
+    <div id="apply-success" class="alert-success" hidden></div>
+
+    <section class="section" id="details-section" hidden>
       <article class="card">
         <div class="job-header">
           <div>
-            <span class="job-id">Job #101</span>
-            <h2>Frontend Developer</h2>
-            <p class="text-muted">TechNova</p>
+            <span class="job-id" id="job-id-header"></span>
+            <h2 id="job-title"></h2>
+            <p class="text-muted" id="job-company-header"></p>
           </div>
-          <span class="badge badge-open">Open</span>
+          <span class="badge" id="job-status-badge"></span>
         </div>
 
         <div class="info-box">
-          <p><strong>Job ID:</strong> #101</p>
-          <p><strong>Company:</strong> TechNova</p>
-          <p><strong>Salary:</strong> 18,000 EGP/month</p>
-          <p><strong>Required Experience:</strong> 2 years</p>
-          <p><strong>Status:</strong> Open</p>
+          <p><strong>Job ID:</strong> <span id="job-id-box"></span></p>
+          <p><strong>Company:</strong> <span id="job-company-box"></span></p>
+          <p><strong>Salary:</strong> <span id="job-salary"></span></p>
+          <p><strong>Required Experience:</strong> <span id="job-exp"></span></p>
+          <p><strong>Status:</strong> <span id="job-status-text"></span></p>
         </div>
 
         <h3>Job Description</h3>
-        <p class="text-muted">Build responsive web pages using HTML and CSS for client websites. Work closely with backend developers and designers to deliver clean, user-friendly interfaces across desktop and mobile screens.</p>
+        <p class="text-muted" id="job-desc"></p>
 
-        <form action="my-applications.html" method="get" class="actions">
-          <button type="submit" class="btn btn-primary">Apply for this Job</button>
+        <div class="actions">
+          <button type="button" id="apply-btn" class="btn btn-primary">Apply for this Job</button>
           <a href="jobs.html" class="btn btn-outline">Back to Jobs</a>
-        </form>
+          <a href="my-applications.html" class="btn btn-outline">My Applications</a>
+        </div>
       </article>
     </section>
   </main>
@@ -59,7 +58,7 @@
     <div class="container">
       <div>
         <a href="index.html" class="brand">JobSearch</a>
-        <p class="text-muted">IS231 Web Technology - Phase 1 (Project 4)</p>
+        <p class="text-muted">IS231 Web Technology - Phase 2 (Project 4)</p>
       </div>
       <ul>
         <li><a href="index.html">Home</a></li>
@@ -68,5 +67,11 @@
       </ul>
     </div>
   </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/job-details.js"></script>
 </body>
 </html>

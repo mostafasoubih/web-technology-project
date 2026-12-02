@@ -6,16 +6,11 @@
   <title>Company Dashboard | JobSearch</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="protected-page">
   <header>
     <nav class="navbar container">
       <a href="index.html" class="brand">JobSearch</a>
-      <ul class="nav-links">
-        <li><a href="admin-dashboard.html" class="active">My Job Postings</a></li>
-        <li><a href="job-form.html">Add Job</a></li>
-        <li><span class="user-tag">TechNova (Admin)</span></li>
-        <li><a href="index.html">Logout</a></li>
-      </ul>
+      <ul class="nav-links"></ul>
     </nav>
   </header>
 
@@ -23,13 +18,15 @@
     <div class="header-row">
       <div>
         <h1>My Job Postings</h1>
-        <p class="text-muted">Manage job postings for <strong>TechNova</strong>.</p>
+        <p class="text-muted">Manage job postings for <strong id="company-heading"></strong>.</p>
       </div>
       <a href="job-form.html" class="btn btn-primary">+ Add New Job</a>
     </div>
 
+    <div id="dashboard-alert" class="alert-success" hidden></div>
+
     <!-- Postings Table -->
-    <section class="section">
+    <section class="section" id="table-section" hidden>
       <div class="table-wrap">
         <table>
           <thead>
@@ -43,73 +40,35 @@
               <th>Actions</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td><strong>#101</strong></td>
-              <td>Frontend Developer</td>
-              <td>TechNova</td>
-              <td>18,000 EGP/month</td>
-              <td>2 years</td>
-              <td><span class="badge badge-open">Open</span></td>
-              <td>
-                <div class="actions">
-                  <a href="job-form.html" class="btn btn-outline btn-sm">Edit</a>
-                  <button type="button" class="btn btn-danger btn-sm">Delete</button>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td><strong>#103</strong></td>
-              <td>QA Engineer</td>
-              <td>TechNova</td>
-              <td>14,000 EGP/month</td>
-              <td>1 year</td>
-              <td><span class="badge badge-open">Open</span></td>
-              <td>
-                <div class="actions">
-                  <a href="job-form.html" class="btn btn-outline btn-sm">Edit</a>
-                  <button type="button" class="btn btn-danger btn-sm">Delete</button>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td><strong>#105</strong></td>
-              <td>Mobile App Developer</td>
-              <td>TechNova</td>
-              <td>24,000 EGP/month</td>
-              <td>3 years</td>
-              <td><span class="badge badge-closed">Closed</span></td>
-              <td>
-                <div class="actions">
-                  <a href="job-form.html" class="btn btn-outline btn-sm">Edit</a>
-                  <button type="button" class="btn btn-danger btn-sm">Delete</button>
-                </div>
-              </td>
-            </tr>
-          </tbody>
+          <tbody id="jobs-tbody"></tbody>
         </table>
       </div>
     </section>
 
     <!-- Empty Dashboard State -->
-    <section class="section">
-      <div class="header-row">
-        <h2>Empty State Preview</h2>
-        <span class="text-muted">Shown when the list is empty.</span>
-      </div>
+    <section class="section" id="empty-section" hidden>
       <div class="empty-state">
         <h3>Your company has no job postings yet</h3>
-        <p>Add your first job opening for TechNova so applicants can find it.</p>
+        <p>Add your first job opening so applicants can find it.</p>
         <a href="job-form.html" class="btn btn-primary btn-sm">Add First Job</a>
       </div>
     </section>
   </main>
 
+  <dialog id="delete-dialog" class="confirm-dialog">
+    <h3 id="dialog-title">Delete Job?</h3>
+    <p id="dialog-message" class="text-muted"></p>
+    <div class="actions">
+      <button type="button" id="cancel-delete-btn" class="btn btn-outline">Cancel</button>
+      <button type="button" id="confirm-delete-btn" class="btn btn-danger">Delete</button>
+    </div>
+  </dialog>
+
   <footer>
     <div class="container">
       <div>
         <a href="index.html" class="brand">JobSearch</a>
-        <p class="text-muted">IS231 Web Technology - Phase 1 (Project 4)</p>
+        <p class="text-muted">IS231 Web Technology - Phase 2 (Project 4)</p>
       </div>
       <ul>
         <li><a href="index.html">Home</a></li>
@@ -118,5 +77,11 @@
       </ul>
     </div>
   </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/admin-dashboard.js"></script>
 </body>
 </html>

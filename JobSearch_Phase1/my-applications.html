@@ -6,16 +6,11 @@
   <title>My Applications | JobSearch</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="protected-page">
   <header>
     <nav class="navbar container">
       <a href="index.html" class="brand">JobSearch</a>
-      <ul class="nav-links">
-        <li><a href="jobs.html">Browse Jobs</a></li>
-        <li><a href="my-applications.html" class="active">My Applications</a></li>
-        <li><span class="user-tag">Ahmed Ali</span></li>
-        <li><a href="index.html">Logout</a></li>
-      </ul>
+      <ul class="nav-links"></ul>
     </nav>
   </header>
 
@@ -25,87 +20,13 @@
       <p class="text-muted">Track the job postings you have applied for.</p>
     </div>
 
-    <div class="alert-success">
-      Your application for <strong>Frontend Developer (#101)</strong> at TechNova was submitted.
-    </div>
-
     <!-- Applied Jobs -->
-    <section class="section">
-      <div class="grid-2">
-        <article class="card job-card">
-          <div class="job-header">
-            <div>
-              <span class="job-id">Job #101</span>
-              <h3>Frontend Developer</h3>
-            </div>
-            <div>
-              <span class="badge badge-applied">Applied</span>
-              <span class="badge badge-open">Open</span>
-            </div>
-          </div>
-          <ul class="job-meta">
-            <li>TechNova</li>
-            <li>18,000 EGP/month</li>
-            <li>2 years exp.</li>
-          </ul>
-          <p class="text-muted">Build responsive web pages using HTML and CSS for client websites.</p>
-          <div class="actions">
-            <a href="job-details.html" class="btn btn-outline btn-sm">View Job Details</a>
-          </div>
-        </article>
-
-        <article class="card job-card">
-          <div class="job-header">
-            <div>
-              <span class="job-id">Job #102</span>
-              <h3>Backend Developer</h3>
-            </div>
-            <div>
-              <span class="badge badge-applied">Applied</span>
-              <span class="badge badge-open">Open</span>
-            </div>
-          </div>
-          <ul class="job-meta">
-            <li>CodeBridge</li>
-            <li>22,000 EGP/month</li>
-            <li>3 years exp.</li>
-          </ul>
-          <p class="text-muted">Develop REST APIs, database queries, and server-side logic for web applications.</p>
-          <div class="actions">
-            <a href="job-details.html" class="btn btn-outline btn-sm">View Job Details</a>
-          </div>
-        </article>
-
-        <article class="card job-card">
-          <div class="job-header">
-            <div>
-              <span class="job-id">Job #105</span>
-              <h3>Mobile App Developer</h3>
-            </div>
-            <div>
-              <span class="badge badge-applied">Applied</span>
-              <span class="badge badge-closed">Closed</span>
-            </div>
-          </div>
-          <ul class="job-meta">
-            <li>TechNova</li>
-            <li>24,000 EGP/month</li>
-            <li>3 years exp.</li>
-          </ul>
-          <p class="text-muted">Maintain cross-platform mobile screens and integrate backend services.</p>
-          <div class="actions">
-            <a href="job-details-closed.html" class="btn btn-outline btn-sm">View Job Details</a>
-          </div>
-        </article>
-      </div>
+    <section class="section" id="applications-section" hidden>
+      <div id="applications-grid" class="grid-2"></div>
     </section>
 
     <!-- Empty List State -->
-    <section class="section">
-      <div class="header-row">
-        <h2>Empty State Preview</h2>
-        <span class="text-muted">Shown when the list is empty.</span>
-      </div>
+    <section class="section" id="empty-section" hidden>
       <div class="empty-state">
         <h3>You have not applied to any jobs yet</h3>
         <p>Browse open positions and submit an application to see it listed here.</p>
@@ -118,7 +39,7 @@
     <div class="container">
       <div>
         <a href="index.html" class="brand">JobSearch</a>
-        <p class="text-muted">IS231 Web Technology - Phase 1 (Project 4)</p>
+        <p class="text-muted">IS231 Web Technology - Phase 2 (Project 4)</p>
       </div>
       <ul>
         <li><a href="index.html">Home</a></li>
@@ -127,5 +48,11 @@
       </ul>
     </div>
   </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/my-applications.js"></script>
 </body>
 </html>
