@@ -53,6 +53,5 @@ function insert(table,record){
  function find(table, predicate){
     return getAll(table).filter(predicate);
  }
-localStorage.clear()
 
 
